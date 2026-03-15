@@ -1,17 +1,12 @@
 #ifndef GLFW_TEST_OBJECT_H
 #define GLFW_TEST_OBJECT_H
 
-// #define GLAD_GL_IMPLEMENTATION
-// #include <glad/gl.h>
-
 #include <vector>
 
 #include <eigen3/Eigen/Core>
 #include <eigen3/Eigen/Geometry>
 
 #include "shaders.h"
-#include "transformations.h"
-
 
 namespace object {
 
@@ -50,7 +45,9 @@ public:
     void RotateOverTime(const Eigen::AngleAxisf& rotation);  // provide angle as angular rate (rads/s)
     void SetTime(float time);
 
-    tf::Pose GetPose();
+    Eigen::Vector3f GetPosition() const;
+    Eigen::Quaternionf GetOrientation() const;
+    Eigen::Vector3f GetScale() const;
 
 protected:
     bool has_vertices_;

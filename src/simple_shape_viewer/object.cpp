@@ -140,18 +140,15 @@ void Object::ChangeScale(const Eigen::Vector3f &scale_change) {
 
 void Object::RotateOverTime(const Eigen::AngleAxisf &rotation) {
     rotation_ = rotation;
-    // update must be called before draw
-    // to recalculate this rotation for current time period
-    // then during draw any rotation from this will be added to the existing pose
+    // SetTime must be called before draw
 }
 
 void Object::SetTime(float time) {
     time_ = time;
     // alternatively calculate the time based compnents now
 }
-
-tf::Pose Object::GetPose() {
-    return {position_, orientation_};
-}
+Eigen::Vector3f Object::GetPosition() const { return position_;}
+Eigen::Quaternionf Object::GetOrientation() const {return orientation_;}
+Eigen::Vector3f Object::GetScale() const {return scale_;}
 
 }

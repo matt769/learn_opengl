@@ -2,7 +2,6 @@ add_executable(simple_shape_viewer
         main.cpp
         shaders.cpp
         viewer.cpp
-        transformations.cpp
         shape.cpp
         object.cpp
         object_manager.cpp

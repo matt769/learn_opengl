@@ -465,7 +465,7 @@ int main()
         shader_highlight.use();
         shader_highlight.setUniform("view", view);
         shader_highlight.setUniform("projection", projection);
-        shader_highlight.setUniform("ViewPosition", viewer.GetPose().position);
+        shader_highlight.setUniform("ViewPosition", viewer.GetPosition());
 
         shader_light.use();
         shader_light.setUniform("view", view);
