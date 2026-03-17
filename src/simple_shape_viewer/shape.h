@@ -7,20 +7,20 @@ namespace shape {
 
 // Alternatively I could just have CreateCuboid() -> Object or similar
 class Cuboid : public object::Object {
-    public:
-        Cuboid();
+ public:
+  Cuboid();
 };
 
 class Pyramid : public object::Object {
-    public:
-        Pyramid();
-    };
+ public:
+  Pyramid();
+};
 
 class CoordinateFrame : public object::Object {
-    public:
-        CoordinateFrame();
-    };
+ public:
+  CoordinateFrame();
+};
 
-}
+}  // namespace shape
 
-#endif // GLFW_TEST_SHAPE_H
+#endif  // GLFW_TEST_SHAPE_H

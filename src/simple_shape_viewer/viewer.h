@@ -13,13 +13,12 @@
 namespace viewer {
 
 class Viewer : public object::Object {
-  public:
-    Viewer();
-    Eigen::Matrix4f GetViewMatrix() const;
-    Eigen::Matrix4f GetProjectionMatrix(float field_of_view, float aspect, float near, float far) const;
+ public:
+  Viewer();
+  Eigen::Matrix4f GetViewMatrix() const;
+  Eigen::Matrix4f GetProjectionMatrix(float field_of_view, float aspect, float near, float far) const;
 };
 
-}
+}  // namespace viewer
 
-
-#endif // GLFW_TEST_VIEWER_H
+#endif  // GLFW_TEST_VIEWER_H
