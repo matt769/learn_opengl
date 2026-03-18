@@ -306,6 +306,9 @@ class ObjectManagerController {
     if (key == GLFW_KEY_F && action == GLFW_PRESS) {
       object_manager_.AddObject(object_manager::ObjectName::COORDINATE_FRAME);
     }
+    if (key == GLFW_KEY_Y && action == GLFW_PRESS) {
+      object_manager_.AddObject(object_manager::ObjectName::CYLINDRICAL);
+    }
     if (key == GLFW_KEY_H && action == GLFW_PRESS) {
       object_manager_.CycleSelection();
       object_controller_.SetObject(object_manager_.GetSelectedObject());

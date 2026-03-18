@@ -29,6 +29,8 @@ void ObjectManager::AddObject(const ObjectName& object_name, const Shader& shade
     objects_.emplace_back(std::make_unique<shape::Pyramid>(), shader);
   } else if (object_name == ObjectName::COORDINATE_FRAME) {
     objects_.emplace_back(std::make_unique<shape::CoordinateFrame>(), shader);
+  } else if (object_name == ObjectName::CYLINDRICAL) {
+    objects_.emplace_back(std::make_unique<shape::Cylinder>(), shader);
   }
 }
 

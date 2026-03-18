@@ -21,6 +21,11 @@ class CoordinateFrame : public object::Object {
   CoordinateFrame();
 };
 
+class Cylinder : public object::Object {
+ public:
+  Cylinder();
+};
+
 }  // namespace shape
 
 #endif  // GLFW_TEST_SHAPE_H

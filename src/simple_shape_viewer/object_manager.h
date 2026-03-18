@@ -13,7 +13,7 @@
 // TODO just put everything in a single namespace
 namespace object_manager {
 
-enum class ObjectName { CUBOID, PYRAMIDAL, COORDINATE_FRAME };
+enum class ObjectName { CUBOID, PYRAMIDAL, COORDINATE_FRAME, CYLINDRICAL };
 
 class ObjectManager {
  public:
