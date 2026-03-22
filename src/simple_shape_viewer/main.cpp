@@ -319,6 +319,51 @@ class ObjectManagerController {
   ObjectController& object_controller_;
 };
 
+class ObjectTrajectory {
+ public:
+  ObjectTrajectory(object::Object* obj, const Eigen::Vector3f& reference_position,
+                   const Eigen::Quaternionf& reference_orientation, const float start_time,
+                   const Eigen::Vector3f& orbit_axis, const float orbit_rate, const float orbit_radius)
+      : obj_(obj),
+        reference_position_(reference_position),
+        reference_orientation_(reference_orientation),
+        start_time_(start_time),
+        orbit_axis_(orbit_axis.normalized()),
+        orbit_radius_(orbit_radius),
+        orbit_rate_(orbit_rate) {
+    // find rotation to go from Z axis to orbit axis
+    //  (this isn't entirely complete axis alone doesn't fully define an orientation, but good enough)
+    const float angle_between = std::acos(Eigen::Vector3f::UnitZ().dot(orbit_axis_));
+    const Eigen::Vector3f common_perp_vector = Eigen::Vector3f::UnitZ().cross(orbit_axis_);
+    to_world_frame_ = Eigen::AngleAxisf(angle_between, common_perp_vector);
+    // the orientation wrt world frame does not change
+    //  i.e. we don't keep a constant orientation wrt to the orbit centre (as might be expected)
+    obj_->SetOrientation(reference_orientation);
+  }
+  void UpdateObject(const float time) {
+    // calculate the orbit point in some local frame where orbital plane is XY and rotation axis is +Z
+    const float dt = time - start_time_;
+    const float orbit_angle = dt * orbit_rate_;
+    const Eigen::Vector3f orbit_position(orbit_radius_ * std::cos(orbit_angle), orbit_radius_ * std::sin(orbit_angle),
+                                         0.0f);
+    const Eigen::Vector3f world_frame_orientation_orbit_position = to_world_frame_.toRotationMatrix() * orbit_position;
+    const Eigen::Vector3f world_frame_position = reference_position_ + world_frame_orientation_orbit_position;
+
+    obj_->SetPosition(world_frame_position);
+  }
+
+ private:
+  object::Object* obj_;
+  Eigen::Vector3f reference_position_;
+  Eigen::Quaternionf reference_orientation_;
+  const float start_time_;
+  Eigen::Vector3f orbit_axis_;
+  float orbit_rate_;
+  float orbit_radius_;
+  float last_time_;
+  Eigen::AngleAxisf to_world_frame_;
+};
+
 float RandBetween(const float min, const float max) {
   static std::random_device rd;
   static std::mt19937 gen(rd());
@@ -403,7 +448,6 @@ int main() {
   light.SetScale({0.2, 0.2, 0.2});
 
   const shape::CoordinateFrame world_frame;  // keep fixed as global reference
-
   // Demo
   object_manager.AddObject(object_manager::ObjectName::CUBOID);
   object_manager.AddObject(object_manager::ObjectName::CUBOID);
@@ -418,6 +462,12 @@ int main() {
   object_manager.GetObject(2)->SetPosition(Eigen::Vector3f(-4.0, 4.0, -1.0));
   object_manager.GetObject(2)->RotateOverTime(Eigen::AngleAxisf(1.0f, Eigen::Vector3f(1.0, 0.0, 1.0).normalized()));
 
+  object_manager.AddObject(object_manager::ObjectName::CUBOID);
+  const float start_time = glfwGetTime();
+  ObjectTrajectory ot(object_manager.GetObject(3), Eigen::Vector3f(1, 1, 0), Eigen::Quaternionf::Identity(), start_time,
+                      Eigen::Vector3f(1.0f, 1.0f, 1.0f).normalized(), M_PI / 2.0f, 3.0f);
+  object_manager.GetObject(3)->RotateOverTime(Eigen::AngleAxisf(1.0f, Eigen::Vector3f(-1.0, -1.0, -1.0).normalized()));
+
   // **** MAIN LOOP ****
 
   while (!glfwWindowShouldClose(window)) {
@@ -425,6 +475,8 @@ int main() {
 
     // HANDLE INPUT AND UPDATE OBJECTS
     input.ProcessInput();
+
+    ot.UpdateObject(time);
 
     // UPDATE VIEW / PROJECTION MATRICES
     Eigen::Matrix4f view = viewer.GetViewMatrix();  // T_camera_world
