@@ -450,8 +450,10 @@ int main() {
   const shape::CoordinateFrame world_frame;  // keep fixed as global reference
   // Demo
   object_manager.AddObject(object_manager::ObjectName::CUBOID);
+  object_manager.AddObject(object_manager::ObjectName::PYRAMIDAL);
+  object_manager.AddObject(object_manager::ObjectName::CYLINDRICAL);
   object_manager.AddObject(object_manager::ObjectName::CUBOID);
-  object_manager.AddObject(object_manager::ObjectName::CUBOID);
+  object_manager.AddObject(object_manager::ObjectName::PYRAMIDAL);
 
   object_manager.GetObject(0)->SetPosition(Eigen::Vector3f(2.0, 2.0, 2.0));
   object_manager.GetObject(0)->RotateOverTime(Eigen::AngleAxisf(1.0f, Eigen::Vector3f(1.0, 1.0, 0.0).normalized()));
@@ -462,11 +464,13 @@ int main() {
   object_manager.GetObject(2)->SetPosition(Eigen::Vector3f(-4.0, 4.0, -1.0));
   object_manager.GetObject(2)->RotateOverTime(Eigen::AngleAxisf(1.0f, Eigen::Vector3f(1.0, 0.0, 1.0).normalized()));
 
-  object_manager.AddObject(object_manager::ObjectName::CUBOID);
-  const float start_time = glfwGetTime();
-  ObjectTrajectory ot(object_manager.GetObject(3), Eigen::Vector3f(1, 1, 0), Eigen::Quaternionf::Identity(), start_time,
-                      Eigen::Vector3f(1.0f, 1.0f, 1.0f).normalized(), M_PI / 2.0f, 3.0f);
   object_manager.GetObject(3)->RotateOverTime(Eigen::AngleAxisf(1.0f, Eigen::Vector3f(-1.0, -1.0, -1.0).normalized()));
+
+  const float start_time = glfwGetTime();
+  ObjectTrajectory ot1(object_manager.GetObject(3), Eigen::Vector3f(1, 1, 0), Eigen::Quaternionf::Identity(),
+                       start_time, Eigen::Vector3f(1.0f, 1.0f, 1.0f).normalized(), M_PI / 2.0f, 3.0f);
+  ObjectTrajectory ot2(object_manager.GetObject(4), Eigen::Vector3f(-1, -2, -2), Eigen::Quaternionf::Identity(),
+                       start_time, Eigen::Vector3f(0.2f, 0.2f, 1.0f).normalized(), -M_PI / 4.0f, 5.0f);
 
   // **** MAIN LOOP ****
 
@@ -476,7 +480,8 @@ int main() {
     // HANDLE INPUT AND UPDATE OBJECTS
     input.ProcessInput();
 
-    ot.UpdateObject(time);
+    ot1.UpdateObject(time);
+    ot2.UpdateObject(time);
 
     // UPDATE VIEW / PROJECTION MATRICES
     Eigen::Matrix4f view = viewer.GetViewMatrix();  // T_camera_world
