@@ -22,11 +22,9 @@ FetchContent_Declare(
         GIT_TAG        d71c30c47858effcbd39967097a2d99ee48db464 # 3.4.1
 )
 
-# will end up in ${CMAKE_BUILD_DIR}/_deps/glm-src
+# these will end up in ${CMAKE_BUILD_DIR}/_deps/xxx
 FetchContent_MakeAvailable(glm)
-# will end up in ${CMAKE_BUILD_DIR}/_deps/glfw-src
 FetchContent_MakeAvailable(glfw)
-
 FetchContent_MakeAvailable(eigen)
 
 find_package(OpenGL 3.3 REQUIRED)
@@ -41,4 +39,3 @@ add_subdirectory(src/learn_glfw_coordinate_systems)
 add_subdirectory(src/learn_glfw_camera)
 add_subdirectory(src/learn_glfw_lighting)
 add_subdirectory(src/simple_shape_viewer)
-
